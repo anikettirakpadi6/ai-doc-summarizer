@@ -53,32 +53,44 @@ function App() {
 
   return (
     <div className="app">
-      <header>
+      <header className="header">
         <h1>AI Document Summarizer</h1>
-        <p>Upload your document and get an AI-generated summary.</p>
+        <p>Upload a document and get a quick AI-powered summary.</p>
       </header>
 
       <main className="container">
         <section className="upload-card">
           <h2>Upload Document</h2>
+          <p className="section-description">Supported formats: PDF and TXT</p>
 
           <input type="file" accept=".pdf,.txt" onChange={handleFileChange} />
 
-          {file && <p className="file-name">Selected file: {file.name}</p>}
+          {file && (
+            <div className="file-info">
+              <span className="file-label">Selected document</span>
+              <span className="file-name">{file.name}</span>
+            </div>
+          )}
 
-          <label htmlFor="summaryLength">Summary Length</label>
+          <div className="form-group">
+            <label htmlFor="summaryLength">Summary Length</label>
 
-          <select
-            id="summaryLength"
-            value={summaryLength}
-            onChange={(event) => setSummaryLength(event.target.value)}
+            <select
+              id="summaryLength"
+              value={summaryLength}
+              onChange={(event) => setSummaryLength(event.target.value)}
+            >
+              <option value="short">Short</option>
+              <option value="medium">Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </div>
+
+          <button
+            className="summarize-button"
+            onClick={handleSummarize}
+            disabled={loading}
           >
-            <option value="short">Short</option>
-            <option value="medium">Medium</option>
-            <option value="long">Long</option>
-          </select>
-
-          <button onClick={handleSummarize} disabled={loading}>
             {loading ? "Summarizing..." : "Summarize Document"}
           </button>
 
@@ -88,7 +100,7 @@ function App() {
         {summary && (
           <section className="summary-card">
             <h2>Generated Summary</h2>
-            <p>{summary}</p>
+            <div className="summary-content">{summary}</div>
           </section>
         )}
       </main>

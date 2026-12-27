@@ -4,7 +4,6 @@ import ollama
 def generate_summary(document_text: str, summary_length: str = "medium") -> str:
 
     prompt = f"""
-    You are an AI document summarizer.
 
     Summarize the following document.
 
